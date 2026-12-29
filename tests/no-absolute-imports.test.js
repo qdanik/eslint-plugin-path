@@ -22,6 +22,9 @@ ruleTester.run('no-absolute-imports', rule, {
     { code: 'import x from "../../../components/button";', filename: FILES.root },
     // External package — not resolved
     { code: 'import React from "react";', filename: FILES.alias },
+    // Bare specifiers must not resolve to same-named files next to the importer.
+    { code: 'import { Toaster } from "sonner";', filename: FILES.hybrid },
+    { code: 'const mod = import("path");', filename: FILES.hybrid },
     // Scoped external package
     { code: 'import pkg from "@scope/pkg";', filename: FILES.alias },
     // Alias match but file missing — not resolved

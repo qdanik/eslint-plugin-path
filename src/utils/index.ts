@@ -1,9 +1,9 @@
-import { dirname, join, normalize } from 'node:path';
+import { dirname, join } from 'node:path';
 import type { Rule } from 'eslint';
 import type * as ESTree from 'estree';
 import type { AliasItem } from './config';
 import { getConfigSettings } from './config';
-import { isExistingPath } from './import-types';
+import { isExistingPath, isRelativePath } from './import-types';
 import { getPackagePath } from './package';
 import type { ConfigSettings, ConfigureSource, NodeParentExtension } from './types';
 
@@ -56,9 +56,10 @@ function configureParams<T>(
   configSettings: AliasItem[],
 ): ImportHandlerParams {
   const value = source.value?.toString() ?? '';
-  let path = normalize(join(dirname(filename), value));
+  // Only relative specifiers can resolve against the importing file's directory.
+  let path = isRelativePath(value) ? join(dirname(filename), value) : '';
 
-  if (!isExistingPath(path)) {
+  if (!path || !isExistingPath(path)) {
     path = resolveFromConfig(value, configSettings);
   }
 
