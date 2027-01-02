@@ -20,6 +20,9 @@ ruleTester.run('only-absolute-imports', rule, {
   valid: [
     // External package — skipped
     { code: 'import React from "react";', filename: FILES.root },
+    // Bare specifiers must not resolve to same-named files next to the importer.
+    { code: 'import { join } from "path";', filename: FILES.hybrid },
+    { code: 'const ui = require("sonner");', filename: FILES.hybrid },
     // Already absolute (alias)
     { code: 'import x from "@components/button";', filename: FILES.alias },
     // Relative but can't resolve to absolute (no alias match gives "")

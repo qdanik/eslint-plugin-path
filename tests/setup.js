@@ -22,6 +22,8 @@ const mockExistingFiles = new Set([
   '/project/alias/src/app/components/button.js',
   '/project/alias/src/app/exact/index.js',
   '/project/alias/src/app/pages/feature/deep/use-alias.js',
+  // The configured @components/button alias must still win over this local path.
+  '/project/alias/src/app/pages/feature/deep/@components/button.js',
   // Sibling directory (for suggested:true test — absolute is longer than relative)
   '/project/root/src/pages/users/buttons/index.js',
   // BaseUrl-only project (tsconfig with baseUrl, no paths)
@@ -34,6 +36,10 @@ const mockExistingFiles = new Set([
   '/project/hybrid/tsconfig.json',
   '/project/hybrid/src/auth/Auth.model.ts',
   '/project/hybrid/src/app/pages/deep/consumer.ts',
+  // Same-named siblings of a built-in and a hoisted package (issue #26)
+  '/project/hybrid/src/app/pages/deep/path.ts',
+  '/project/hybrid/src/app/pages/deep/sonner.tsx',
+  '/project/node_modules/sonner/index.js',
   // No-config project (no tsconfig/jsconfig — configSettings = [])
   '/project/noconfig/package.json',
   '/project/noconfig/src/sub/file.js',
